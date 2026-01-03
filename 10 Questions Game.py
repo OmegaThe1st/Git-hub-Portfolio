@@ -79,7 +79,6 @@ def list_genres(genres):
 def generate_hints(table, answers, index_of_selected_genre):
 
     answer = answers[str(index_of_selected_genre + 1)]
-    print(answer)
 
     for i, hint in enumerate(table):
         
@@ -131,8 +130,7 @@ if __name__ == '__main__':
         
         index_of_selected_genre = select_genre(Genres)
         selected_genre = Genres[index_of_selected_genre].title()
-        print(index_of_selected_genre)
-
+        
         print(f'Successfully selected the \"{selected_genre}\" genre!')
         
         main_game(index_of_selected_genre, selected_genre, Answers)
