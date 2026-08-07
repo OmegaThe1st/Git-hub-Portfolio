@@ -1,0 +1,71 @@
+def vig_cipher(msg, key, encrypt = True):
+  count = 0
+  bld = ""
+  bld2 = ""
+  
+  if encrypt:
+    for i in range(len(msg)): # goes thr each letter
+      
+      if msg[i] == " ":
+        bld += msg[i]
+        bld2 += msg[i]
+        continue
+      elif not(ord(msg[i]) in (range(97, 123))):
+        bld += msg[i]
+        bld2 += msg[i]
+        print(msg[i])
+        continue
+      else:
+        ascii = ord(msg[i]) # assigns each one with num
+        shift = ord(key[count]) - 97 # gets exact letter in key for the shift
+      
+      for j in range(shift): # now shifts each ch back
+        if ascii > 97:
+          ascii -= 1
+        else:
+          ascii = 122
+      if count < len(key) - 1:
+        bld += chr(ascii)
+        bld2 += key[count]
+        count += 1
+      else:
+        bld2 += key[count]
+        bld += chr(ascii)
+        count = 0    
+    return bld
+  else:
+    for i in range(len(msg)):
+      
+      if msg[i] == " ":
+        bld += " "
+        bld2 += " "
+        continue
+      elif not(ord(msg[i]) in range(97, 123)):
+        bld += msg[i]
+        bld2 += msg[i]
+        continue
+      else:
+        ascii = ord(msg[i])
+        shift = ord(key[count]) - 97 
+        
+      for j in range(shift):
+        if ascii < 122:
+          ascii += 1
+        else:
+          ascii = 97
+
+      if count < len(key) - 1:
+        if msg[i] == ' ':
+          bld2 += ' '
+          bld += ' '
+          continue
+        else:
+          bld += chr(ascii)
+          bld2 += key[count]
+          
+          count += 1
+      else:
+        bld2 += key[count]
+        bld += chr(ascii)
+        count = 0    
+    return bld   
